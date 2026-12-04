@@ -1,6 +1,6 @@
 /**
  * Badge Quest — Live Achievement Activity Counter Engine
- * Calculates accurate, verified activity counters for all 8 currently earnable GitHub achievements.
+ * Calculates accurate, verified activity counters for all seven currently earnable GitHub achievements.
  * 
  * Rules:
  * - VERIFIED: Exact count directly verified through public GitHub Search or milestone links.
@@ -13,7 +13,7 @@
  */
 
 
-// Catalogue tier thresholds for the 8 earnable achievements
+// Catalogue tier thresholds for the seven earnable achievements
 export const EARNABLE_THRESHOLDS = {
   "pull-shark": {
     tiers: [
@@ -75,16 +75,6 @@ export const EARNABLE_THRESHOLDS = {
     ],
     metricName: "active public sponsorship",
     isOneTime: true
-  },
-  "finishing-touch": {
-    tiers: [
-      { tier: 1, name: "Default", threshold: 1 },
-      { tier: 2, name: "Bronze", threshold: 4 },
-      { tier: 3, name: "Silver", threshold: 16 },
-      { tier: 4, name: "Gold", threshold: 32 }
-    ],
-    metricName: "UI quality merged PRs",
-    isOneTime: false
   }
 };
 
@@ -291,22 +281,6 @@ export function calculateSingleActivity(slug, detected, context = {}) {
       } else {
         remaining = 0;
       }
-    } else if (slug === "finishing-touch") {
-      if (isEarned) {
-        currentCount = Math.max(milestones.length, verifiedMin);
-        confidence = "VERIFIED";
-        source = "github-milestones-and-tier";
-      } else {
-        currentCount = null;
-        confidence = "UNAVAILABLE";
-        notes = "Live count unavailable — GitHub does not publicly index UI PR classifications without maintainer metadata.";
-      }
-
-      if (nextTier) {
-        remaining = currentCount !== null ? Math.max(0, nextMilestone - currentCount) : nextMilestone;
-      } else {
-        remaining = 0;
-      }
     }
   }
 
@@ -352,7 +326,7 @@ export function calculateSingleActivity(slug, detected, context = {}) {
 }
 
 /**
- * Compute activity counters for all 8 earnable achievements.
+ * Compute activity counters for all seven earnable achievements.
  */
 export async function calculateAllEarnableActivities(username, detectedAchievements = []) {
   // 1. Concurrently fetch Search API merged PRs & Repos top-starred

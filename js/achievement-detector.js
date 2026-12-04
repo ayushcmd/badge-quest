@@ -41,6 +41,11 @@ window.AchievementDetector = (function () {
 
           for (const item of proxyData.achievements) {
             const act = item.activity || null;
+            // Ignore obsolete Worker progress for restricted badges, but retain an actually observed award.
+            if (item.id === "finishing-touch") {
+              results[item.id] = item.status === "VERIFIED_EARNED" && item.earnedTier ? { status: "earned", tier: item.earnedTier.index, count: null, source: "github-achievement-pages", confidence: "VERIFIED" } : { status: "restricted", tier: null, count: null, confidence: "UNAVAILABLE" };
+              continue;
+            }
 
             if (item.id === "starstruck") {
               // Merge Starstruck: pick higher tier between local repo stars and detected profile badge
@@ -157,8 +162,7 @@ window.AchievementDetector = (function () {
       "galaxy-brain",
       "quickdraw",
       "yolo",
-      "public-sponsor",
-      "finishing-touch"
+      "public-sponsor"
     ];
 
     for (const id of earnableRestricted) {
@@ -173,6 +177,8 @@ window.AchievementDetector = (function () {
         };
       }
     }
+
+    results["finishing-touch"] = { status: "restricted", tier: null, count: null, confidence: "UNAVAILABLE" };
 
     const historicalBadges = [
       "arctic-code-vault-contributor",

@@ -4,11 +4,13 @@ Achievements are small badges that appear in the sidebar of your GitHub profile.
 
 GitHub introduced them in 2022, and they quickly turned into a friendly challenge: earn your first Pull Shark, collect a Galaxy Brain, and so on.
 
-## Three kinds of badges
+## Badge categories
 
 1. Earnable now: Starstruck, Quickdraw, Pair Extraordinaire, Pull Shark, Galaxy Brain, YOLO and Public Sponsor.
 2. Retired: tied to a one-off event in the past and no longer awarded, such as Arctic Code Vault Contributor and Mars 2020 Contributor.
 3. Listed but unreleased: Heart On Your Sleeve and Open Sourcerer show up in badge asset lists, but there are no published criteria.
+
+4. Restricted availability: Finishing Touch exists, but public eligibility is unconfirmed. It is not part of the seven-badge public completion target.
 
 Profile highlights such as GitHub Pro or Developer Program Member also sit in the sidebar. They show your status or program membership. They are not achievements. See [10-retired-and-unreleased.md](10-retired-and-unreleased.md).
 

@@ -13,6 +13,10 @@ These were tied to a specific event and can no longer be earned. If you see them
 
 Heart On Your Sleeve and Open Sourcerer appear in lists of badge assets, but GitHub has not published criteria for them. Some websites guess at the rules. Treat those guesses as unverified, and do not expect these badges to unlock.
 
+## Restricted availability
+
+Finishing Touch has been observed for work improving GitHub's own UI. Public eligibility is unconfirmed; it is not a general UI pull-request reward. Badge Quest excludes it from public completion targets while retaining the catalogue entry. See the [community discussion](https://github.com/orgs/community/discussions/212486).
+
 ## Profile highlights are not achievements
 
 Other items in the sidebar show status or program membership:

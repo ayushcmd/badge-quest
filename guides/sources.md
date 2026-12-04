@@ -25,6 +25,10 @@ These are not official, so treat them as hints and re-check anything that matter
 
 The first draft of the criteria and the troubleshooting checklist came from a GitHub Achievements guide supplied by the repository owner. Where it differed from GitHub Docs, such as the names of the visibility switches, the GitHub Docs wording was used.
 
+## Finishing Touch (checked 4 December 2026)
+
+- [Community discussion on external contributor eligibility](https://github.com/orgs/community/discussions/212486): staff examples are documented, but public eligibility is not established. This is community evidence, not an official staff-only announcement.
+
 ## Known uncertainty
 
 - Heart On Your Sleeve and Open Sourcerer have no official criteria.

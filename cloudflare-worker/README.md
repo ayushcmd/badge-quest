@@ -88,8 +88,8 @@ GET /api/achievements/:username
   "metadata": {
     "method": "public-page-parsing",
     "unofficial": true,
-    "earnableCount": 7,
-    "totalEarnable": 8,
+    "earnableCount": 1,
+    "totalEarnable": 7,
     "limitations": [
       "GitHub does not provide a dedicated official achievements REST API.",
       "Achievement visibility requires user to have enabled 'Show Achievements on profile' in GitHub settings."
