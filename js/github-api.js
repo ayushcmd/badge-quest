@@ -231,6 +231,7 @@ window.GitHubAPI = (function () {
       blog: userData.blog || null,
       isExample: false,
       isLive: true,
+      analyzedAt: Date.now(),
       lastUpdated: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       achievements: detectedAchievements
     };

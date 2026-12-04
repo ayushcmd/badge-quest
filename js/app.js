@@ -488,6 +488,9 @@
     try {
       const profile = await window.GitHubAPI.fetchProfile(val.cleanUser, forceRefresh);
       renderProfile(profile);
+      // Re-evaluate cached raw achievement records against the current catalogue before ranking.
+      window.BadgeQuestLeaderboard.record(window.buildProfileState(profile));
+      if (genericModalBackdrop.classList.contains("is-open") && genericModalTitle.textContent === "Search Leaderboard") renderLeaderboard();
       showToast(`Loaded @${profile.username} (${profile.repositories} repos)!`);
       
       // Auto-scroll on mobile viewports for smooth UX
@@ -1152,6 +1155,60 @@
     document.body.style.overflow = "";
   }
 
+  function renderLeaderboard() {
+    const total = window.ACHIEVEMENT_CATALOGUE.filter(item => item.category === "earnable").length;
+    const rows = window.BadgeQuestLeaderboard.ranked(total);
+    genericModalBody.replaceChildren();
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    genericModalBody.append(make("p", "leaderboard-intro", "Profiles successfully analyzed on this browser. Ranked by observed public badges earned, then earned tier points. Not a global GitHub ranking."));
+    const toolbar = make("div", "leaderboard-toolbar");
+    toolbar.append(make("span", "leaderboard-muted", rows.length + (rows.length === 1 ? " profile" : " profiles") + " · Up to 100 recent searches"));
+    const clear = make("button", "leaderboard-clear", "Clear history");
+    clear.type = "button";
+    clear.disabled = rows.length === 0;
+    clear.addEventListener("click", () => {
+      if (window.confirm("Clear the leaderboard history saved on this browser?")) {
+        window.BadgeQuestLeaderboard.clear();
+        renderLeaderboard();
+      }
+    });
+    toolbar.append(clear);
+    genericModalBody.append(toolbar);
+    if (!rows.length) {
+      genericModalBody.append(make("div", "leaderboard-empty", "No profiles analyzed yet. Search for a GitHub username to start your leaderboard."));
+      return;
+    }
+    const list = make("ol", "leaderboard-list");
+    for (const item of rows) {
+      const row = make("li", "leaderboard-row");
+      const rank = make("span", "leaderboard-rank", "#" + item.rank);
+      const identity = make("div", "leaderboard-identity");
+      const link = make("a", "leaderboard-username", "@" + item.username);
+      link.href = "https://github.com/" + encodeURIComponent(item.username);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      identity.append(link, make("span", "leaderboard-muted", new Date(item.analyzedAt).toLocaleString() + (item.unknown ? " · Partial evidence" : "")));
+      const score = make("div", "leaderboard-score");
+      score.append(make("strong", "", item.earned + " / " + item.total), make("span", "leaderboard-muted", item.tiers + " tier pts"));
+      const analyze = make("button", "leaderboard-analyze", "Analyze");
+      analyze.type = "button";
+      analyze.setAttribute("aria-label", "Analyze " + item.username + " again");
+      analyze.addEventListener("click", () => {
+        usernameInput.value = item.username;
+        closeGenericModal();
+        handleSearch(null, true);
+      });
+      row.append(rank, identity, score, analyze);
+      list.append(row);
+    }
+    genericModalBody.append(list, make("p", "leaderboard-note", "Saved snapshots, not live standings. Hidden or unavailable achievements may make counts incomplete. Equal badge and tier totals share a rank. History stays in this browser; clearing it removes the saved entries."));
+  }
+
   function openGenericModal(title, bodyHTML) {
     genericModalTitle.textContent = title;
     genericModalBody.innerHTML = bodyHTML;
@@ -1256,23 +1313,8 @@
           document.getElementById("achievementsSection").scrollIntoView({ behavior: "smooth" });
         } else if (target === "leaderboard") {
           e.preventDefault();
-          openGenericModal("Community Leaderboard", `
-            <p style="color: #94a3b8; margin-bottom: 16px;">Top open-source contributors with verified GitHub badges:</p>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.04); border-radius:12px;">
-                <span style="font-weight:700;">🥇 @torvalds (Linux)</span>
-                <span style="color:#bbf452; font-weight:800;">4,096+ Stars</span>
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.04); border-radius:12px;">
-                <span style="font-weight:700;">🥈 @defunkt (Chris Wanstrath)</span>
-                <span style="color:#bbf452; font-weight:800;">Pull Shark Gold</span>
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.04); border-radius:12px;">
-                <span style="font-weight:700;">🥉 @ayushcmd (Badge Quest)</span>
-                <span style="color:#bbf452; font-weight:800;">Active Maintainer</span>
-              </div>
-            </div>
-          `);
+          openGenericModal("Search Leaderboard", "");
+          renderLeaderboard();
         } else if (target === "about") {
           e.preventDefault();
           openGenericModal("About Badge Quest", `
