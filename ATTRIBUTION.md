@@ -25,5 +25,6 @@ We acknowledge the contributions of open-source projects and community researche
    - Usage: Reference for multi-tier milestone thresholds.
 
 ## Badge Quest Project License
-Badge Quest source code, design systems, and educational content are released under the MIT License:
-Copyright (c) 2026 Badge Quest contributors. See LICENSE for details.
+Copyright (c) 2026 Badge Quest contributors.
+
+Badge Quest is distributed under the [Apache License, Version 2.0](LICENSE). Earlier MIT-licensed contributions retain the original copyright and permission notice in [LICENSES/MIT-previous.txt](LICENSES/MIT-previous.txt). See [NOTICE](NOTICE). This change does not alter third-party licenses, artwork permissions or trademark rights.

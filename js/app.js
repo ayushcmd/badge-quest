@@ -1211,7 +1211,7 @@
         <div class="about-facts">
           <div><strong>${earnable}</strong><span>Public earning targets</span></div>
           <div><strong>${catalogue.length}</strong><span>Catalogue entries</span></div>
-          <div><strong>MIT</strong><span>Source code license</span></div>
+          <div><strong>Apache 2.0</strong><span>Source code license</span></div>
         </div>
         <section class="about-section" aria-labelledby="about-tools">
           <h3 id="about-tools">Explore Badge Quest</h3>
@@ -1245,7 +1245,7 @@
         </section>
         <footer class="about-footer">
           <p>Independent project. Not affiliated with or endorsed by GitHub, Inc.</p>
-          <div><a href="${repoUrl}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a><a href="${repoUrl}/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">Attribution</a><a href="${repoUrl}/blob/main/guides/sources.md" target="_blank" rel="noopener noreferrer">Sources</a></div>
+          <div><a href="${repoUrl}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 license</a><a href="${repoUrl}/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">Attribution</a><a href="${repoUrl}/blob/main/guides/sources.md" target="_blank" rel="noopener noreferrer">Sources</a></div>
         </footer>
       </div>
     `, "about");
