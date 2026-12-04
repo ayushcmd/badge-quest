@@ -92,7 +92,7 @@ Direct `fetch()` calls from the browser result in standard CORS errors (`TypeErr
    - **Starstruck** is 100% verified using public repository star counts retrieved directly via `https://api.github.com/users/{username}/repos`.
    - The tier ladder is computed against known thresholds (16 / 128 / 512 / 4,096 stars on a single repository).
 4. **CORS Disclosure & Direct Links:**
-   - Other earnable achievements (Pull Shark, Pair Extraordinaire, Galaxy Brain, Finishing Touch, Quickdraw, YOLO, Public Sponsor) display an honest `Check on GitHub` indicator.
+   - Other earnable achievements (Pull Shark, Pair Extraordinaire, Galaxy Brain, Quickdraw, YOLO, Public Sponsor) display an honest `Check on GitHub` indicator.
    - Each card provides a direct link: `Open @{username}'s Achievements on GitHub ↗` (`https://github.com/{username}?tab=achievements`).
 5. **Modular Architecture for Future Backends:**
    - Achievement detection is isolated in [`js/achievement-detector.js`](file:///c:/Projects/AYUSHCMD-GITHUB/badge-quest/js/achievement-detector.js).
@@ -112,7 +112,7 @@ $$\text{Remaining Units} = \max(0, \text{Next Tier Threshold} - \text{Current Co
 | **Starstruck** | 16 | 128 | 512 | 4,096 | Official threshold *(single repo)* |
 | **Pair Extraordinaire** | 1 | 10 | 24 | 48 | Official threshold |
 | **Galaxy Brain** | 2 | 8 | 16 | 32 | Official threshold *(Discussions)* |
-| **Finishing Touch** | 1 | 4 | 16 | 32 | Community-observed |
+| **Finishing Touch** | — | — | — | — | Restricted; excluded from public progress |
 | **Quickdraw** | 1 | — | — | — | Official single-tier |
 | **YOLO** | 1 | — | — | — | Official single-tier |
 | **Public Sponsor** | 1 | — | — | — | Official single-tier |

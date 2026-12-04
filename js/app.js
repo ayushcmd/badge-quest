@@ -220,7 +220,7 @@
     const inProgTotal = cat.filter(a => a.progress.status === "in-progress" || (a.category === "earnable" && a.progress.status === "earned" && !a.progress.isMaxTier)).length;
     const retiredTotal = cat.filter(a => a.category === "retired").length;
     const disabledTotal = cat.filter(a => a.category === "disabled").length;
-    const internalTotal = cat.filter(a => a.category === "internal").length;
+    const internalTotal = cat.filter(a => a.category === "internal" || a.category === "restricted").length;
 
     if (countAll) countAll.textContent = `All (${cat.length})`;
     if (countEarnable) countEarnable.textContent = `⚡ Earnable (${earnableTotal})`;
@@ -228,7 +228,7 @@
     if (countInProgress) countInProgress.textContent = `⏱ In Progress (${inProgTotal})`;
     if (countRetired) countRetired.textContent = `📦 Retired (${retiredTotal})`;
     if (countDisabled) countDisabled.textContent = `⛔ Disabled (${disabledTotal})`;
-    if (countInternal) countInternal.textContent = `🏢 Internal (${internalTotal})`;
+    if (countInternal) countInternal.textContent = `🏢 Restricted / Internal (${internalTotal})`;
 
     // 5. Render Grid & Profile Badges
     renderAchievementsGrid();
@@ -246,7 +246,7 @@
       ...item,
       userCount: 0,
       userTier: null,
-      progress: {
+      progress: item.category === "restricted" ? window.calculateTierProgress(item, null, null) : {
         status: "locked",
         earnedTierLevel: 0,
         earnedTierName: "None",
@@ -263,10 +263,10 @@
     currentProfile = {
       username: "",
       catalogue: previewList,
-      totalEarnableCount: 8,
+      totalEarnableCount: previewList.filter(item => item.category === "earnable").length,
       earnedCount: 0,
       earnedEarnableCount: 0,
-      remainingCount: 8,
+      remainingCount: previewList.filter(item => item.category === "earnable").length,
       completionPercent: 0
     };
 
@@ -293,7 +293,7 @@
     } else if (currentFilter === "disabled") {
       items = items.filter(a => a.category === "disabled");
     } else if (currentFilter === "internal") {
-      items = items.filter(a => a.category === "internal");
+      items = items.filter(a => a.category === "internal" || a.category === "restricted");
     }
 
     if (items.length === 0) {
@@ -354,6 +354,10 @@
         statusClass = "is-disabled";
         statusIcon = "⛔";
         statusText = "Disabled";
+      } else if (item.category === "restricted") {
+        statusClass = "is-internal";
+        statusIcon = "🔒";
+        statusText = "Restricted";
       } else if (item.category === "internal") {
         statusClass = "is-internal";
         statusIcon = "🏢";
@@ -539,9 +543,9 @@
       "Get your replies marked as accepted answers."
     ],
     "finishing-touch": [
-      "Focus on frontend UI, styling, and UX refinements.",
-      "Improve design components and accessibility.",
-      "Qualifies via merged UI-dedicated pull requests."
+      "Observed for work improving GitHub's own UI.",
+      "Public eligibility and qualifying requirements are unconfirmed.",
+      "Not included in public achievement completion."
     ],
     "quickdraw": [
       "Close an issue or PR within 5 minutes of opening.",
@@ -642,6 +646,9 @@
         return `<span class="modal-status-pill status-earned">✔ Earned (Historical Event)</span>`;
       }
       return `<span class="modal-status-pill status-retired">📦 Retired</span>`;
+    }
+    if (item.category === "restricted") {
+      return p.status === "earned" ? `<span class="modal-status-pill status-earned">✔ Observed on profile</span>` : `<span class="modal-status-pill status-internal">🔒 Restricted</span>`;
     }
     if (item.category === "internal") {
       return `<span class="modal-status-pill status-internal">🏢 GitHub Staff Only</span>`;
@@ -792,6 +799,9 @@
       `;
     }
 
+    if (item.category === "restricted") {
+      return `<div class="modal-panel"><div class="modal-panel-header"><span>Restricted Availability</span></div><div class="progress-remaining-line">Public eligibility is not confirmed. No reliable public progress target is available. Excluded from public completion totals.</div></div>`;
+    }
     if (item.category === "internal") {
       return `
         <div class="modal-panel">
@@ -937,6 +947,7 @@
       `;
     }
 
+    if (item.category === "restricted") return "";
     if (item.category === "internal") {
       return `
         <div class="modal-panel">

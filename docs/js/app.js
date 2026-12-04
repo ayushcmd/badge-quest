@@ -768,6 +768,7 @@
       '<section class="card clay"><p>Not every item in a profile sidebar is a badge you can earn. This page sorts the rest.</p></section>' +
       "<h2>Retired badges</h2>" + archiveList(archive.retired) +
       "<h2>Listed but unreleased</h2>" + archiveList(archive.unreleased) +
+      "<h2>Restricted availability</h2>" + archiveList(archive.restricted) +
       "<h2>Profile highlights</h2><p>These show status or program membership. They are not achievements.</p>" + archiveList(archive.highlights);
     return { title: "Archive", html: html };
   }

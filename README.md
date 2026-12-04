@@ -15,7 +15,8 @@ No login, no Personal Access Token (PAT), no backend, and no third-party tracker
 - **Real-Time Username Analysis:** Enter any public GitHub username to inspect their live profile, public repositories, and star counts.
 - **Starstruck Tier Verification:** Automatically evaluates your top public repository's stars against official Starstruck thresholds (16 / 128 / 512 / 4,096 stars).
 - **15-Achievement Catalogue:**
-  - **Currently Earnable (8):** Pull Shark, Starstruck, Pair Extraordinaire, Galaxy Brain, Quickdraw, YOLO, Public Sponsor, Finishing Touch.
+  - **Currently Earnable (7):** Pull Shark, Starstruck, Pair Extraordinaire, Galaxy Brain, Quickdraw, YOLO, Public Sponsor.
+  - **Restricted availability (1):** Finishing Touch (public eligibility unconfirmed).
   - **Disabled / Historical (2):** Heart On Your Sleeve, Open Sourcerer.
   - **Retired Events (2):** Arctic Code Vault Contributor (02/02/2020), Mars 2020 Contributor (Ingenuity mission).
   - **Internal GitHub Staff (3):** Proxima Pioneer, Proxima Staffshipper, Proxima Staffuser.
@@ -58,7 +59,7 @@ Then open `http://localhost:8000` in your web browser.
 | **Pull Shark** | Pull requests you opened are reviewed and merged | **x1:** 2 \| **x2:** 16 \| **x3:** 128 \| **x4:** 1,024 | Currently Earnable |
 | **Pair Extraordinaire** | Co-authored commits in pull requests that get merged | **x1:** 1 \| **x2:** 10 \| **x3:** 24 \| **x4:** 48 | Currently Earnable |
 | **Galaxy Brain** | Discussion replies accepted as answers | **x1:** 2 \| **x2:** 8 \| **x3:** 16 \| **x4:** 32 | Currently Earnable *(Repo Discussions)* |
-| **Finishing Touch** | Authored a merged pull request that refined UI quality | **x1:** 1 \| **x2:** 4 \| **x3:** 16 \| **x4:** 32 *(community-observed)* | Currently Earnable |
+| **Finishing Touch** | Observed for improvements to GitHub's own UI | Observed tiers; public qualifying criteria unconfirmed | Restricted availability |
 | **Quickdraw** | Closed an issue or pull request within 5 minutes | Single milestone | Currently Earnable |
 | **YOLO** | Merged a pull request without code review | Single milestone | Currently Earnable |
 | **Public Sponsor** | Sponsoring an open-source contributor via GitHub Sponsors | Single milestone | Currently Earnable |

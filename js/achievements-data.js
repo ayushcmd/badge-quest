@@ -95,12 +95,12 @@ window.ACHIEVEMENT_CATALOGUE = [
   {
     id: "finishing-touch",
     name: "Finishing Touch",
-    category: "earnable",
-    availability: "Currently Earnable",
-    description: "Authored a merged pull request that improved user interface quality.",
-    officialRule: "Authored and had merged a pull request dedicated to refining or fixing user interface components.",
-    confidence: "Community-observed",
-    confidenceDetails: "Tier thresholds are community-observed and documented across verified open-source tracking cohorts.",
+    category: "restricted",
+    availability: "Restricted Availability",
+    description: "Observed on GitHub profiles for work improving GitHub's own UI quality.",
+    officialRule: "Public eligibility is not confirmed. Ordinary UI pull requests are not a verified way to unlock this badge.",
+    confidence: "Public eligibility unconfirmed",
+    confidenceDetails: "Community references document the badge and staff examples, but public eligibility and qualifying criteria are not established.",
     isOneTime: false,
     tiers: [
       { tier: 1, name: "Default", threshold: 1, label: "1 UI quality PR merged", badgeImg: "assets/badges/FinishingTouch.png" },
@@ -111,7 +111,7 @@ window.ACHIEVEMENT_CATALOGUE = [
     metricName: "UI quality merged PRs",
     borderColor: "rgba(234, 179, 8, 0.45)",
     glowColor: "rgba(234, 179, 8, 0.2)",
-    tip: "Thresholds are community-observed (1, 4, 16, 32). PRs addressing frontend accessibility, UI styling, and layout polish in qualifying repositories trigger this award."
+    tip: "Observed badge tiers are retained for reference only. Finishing Touch is excluded from public completion and progress targets."
   },
   {
     id: "quickdraw",
@@ -374,6 +374,10 @@ window.PROFILE_BADGES = [
 // Computes exact tier status, progress to next tier, and remaining count.
 // =========================================================================
 window.calculateTierProgress = function(achievement, currentCount = 0, explicitlyEarnedTier = null, options = {}) {
+  if (achievement?.category === "restricted") {
+    const tier = options.verifiedRestricted === true && Number.isInteger(explicitlyEarnedTier) ? achievement.tiers.find(t => t.tier === explicitlyEarnedTier) : null;
+    return { status: tier ? "earned" : "restricted", earnedTierLevel: tier?.tier || 0, earnedTierName: tier?.name || "None", highestTierObj: tier || null, badgeImg: tier?.badgeImg || achievement.tiers[0].badgeImg, nextTier: null, progressPercent: 0, currentCount: null, nextThreshold: null, remainingCount: null, progressSummary: "Public eligibility unconfirmed; not a public progress target.", isMaxTier: false, corsRestricted: false, confidence: tier ? "VERIFIED" : "UNAVAILABLE" };
+  }
   if (!achievement || !achievement.tiers || achievement.tiers.length === 0) {
     return {
       status: "locked",
@@ -528,8 +532,7 @@ window.SAMPLE_PROFILES = {
       "pair-extraordinaire": { tier: 1, count: 1 },
       "quickdraw": { tier: 1, count: 1 },
       "yolo": { tier: 1, count: 1 },
-      "public-sponsor": { tier: 1, count: 1 },
-      "finishing-touch": { tier: 1, count: 1 }
+      "public-sponsor": { tier: 1, count: 1 }
     }
   },
   "pull-shark-x2": {
@@ -652,7 +655,8 @@ window.buildProfileState = function(profileRaw) {
 
     const progressInfo = window.calculateTierProgress(item, userCount, userTier, {
       corsRestricted: userRecord.corsRestricted,
-      profileTabUrl: userRecord.profileTabUrl
+      profileTabUrl: userRecord.profileTabUrl,
+      verifiedRestricted: userRecord.status === "earned" && userRecord.source === "github-achievement-pages"
     });
 
     return {
@@ -665,7 +669,7 @@ window.buildProfileState = function(profileRaw) {
   });
 
   // Calculate statistics according to strict rules:
-  // - Public earnable denominator = exactly 8 currently earnable achievements
+  // Public completion uses only the current earnable catalogue.
   const earnableItems = evaluatedList.filter(i => i.category === "earnable");
   const earnedEarnableCount = earnableItems.filter(i => i.progress.status === "earned").length;
   const inProgressCount = earnableItems.filter(i => i.progress.status === "in-progress" || (i.progress.status === "earned" && !i.progress.isMaxTier)).length;

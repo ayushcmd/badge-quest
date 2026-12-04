@@ -600,6 +600,7 @@ window.BADGE_DATA = {
         text: "Appears in badge asset lists, but GitHub has not published criteria. Guesses online are unverified."
       }
     ],
+    restricted: [{ name: "Finishing Touch", text: "Observed on GitHub profiles for work improving GitHub’s own UI. Public eligibility is unconfirmed, so this is not a public earning target." }],
     highlights: [
       { name: "GitHub Pro", text: "Shows an active Pro subscription." },
       { name: "Developer Program Member", text: "Shows membership in GitHub's developer program." },

@@ -1,6 +1,6 @@
 /**
  * Achievement Service: Normalizes detected GitHub achievement data against the 15-item catalogue.
- * Includes live activity counter calculation for all 8 earnable achievements.
+ * Includes live activity counter calculation for all seven earnable achievements.
  */
 
 import { fetchUserAchievementsPage, fetchAchievementDetail } from "./github.js";
@@ -60,7 +60,7 @@ const CATALOGUE = [
   {
     id: "finishing-touch",
     name: "Finishing Touch",
-    category: "earnable",
+    category: "restricted",
     tiers: [
       { index: 1, name: "Default", threshold: 1 },
       { index: 2, name: "Bronze", threshold: 4 },
@@ -148,8 +148,7 @@ const EARNABLE_IDS = new Set([
   "galaxy-brain",
   "quickdraw",
   "yolo",
-  "public-sponsor",
-  "finishing-touch"
+  "public-sponsor"
 ]);
 
 export async function getUserAchievements(username) {
@@ -179,7 +178,7 @@ export async function getUserAchievements(username) {
 
   const detectedMap = new Map(detectedWithDetails.map(d => [d.slug, d]));
 
-  // Calculate live activity counters for all 8 earnable achievements
+  // Calculate live activity counters for all seven earnable achievements
   const activityResult = await calculateAllEarnableActivities(username, detectedWithDetails);
   const activities = activityResult.activities || {};
 
@@ -194,7 +193,7 @@ export async function getUserAchievements(username) {
 
       // Compute next tier strictly: if x1 earned, next is x2 Bronze
       let nextTier = null;
-      if (item.tiers.length > 0 && earnedTierIndex < item.tiers.length) {
+      if (item.category === "earnable" && item.tiers.length > 0 && earnedTierIndex < item.tiers.length) {
         nextTier = {
           index: item.tiers[earnedTierIndex].index,
           name: item.tiers[earnedTierIndex].name,
@@ -232,6 +231,10 @@ export async function getUserAchievements(username) {
         badgeAssetUrl: detected.badgeAssetUrl || null,
         milestones: detected.milestones || []
       };
+    }
+
+    if (item.category === "restricted") {
+      return { id: item.id, name: item.name, category: item.category, status: "RESTRICTED", earnedTier: null, nextTier: null, progress: null, activity: null, confidence: "UNAVAILABLE", reason: "Public eligibility is not confirmed.", sourceUrl: `https://github.com/${encodeURIComponent(username)}?tab=achievements` };
     }
 
     // Badge was NOT detected on user's page
@@ -347,7 +350,7 @@ export async function getUserAchievements(username) {
       method: "public-page-and-activity-detection",
       unofficial: true,
       earnableCount: normalizedAchievements.filter(a => a.category === "earnable" && a.status === "VERIFIED_EARNED").length,
-      totalEarnable: 8,
+      totalEarnable: EARNABLE_IDS.size,
       limitations: [
         "GitHub does not provide a dedicated official achievements API.",
         "Achievement visibility requires user to have enabled 'Show Achievements on profile' in GitHub settings.",
