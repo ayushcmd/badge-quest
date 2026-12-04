@@ -7,7 +7,7 @@
  * - 15-achievement catalogue coverage (Earnable, Retired, Disabled, Internal)
  * - Multi-tier calculation engine (x1, x2 Bronze, x3 Silver, x4 Gold)
  * - Honest browser CORS disclosure with direct GitHub profile achievement links
- * - API quota indicator, session caching, and Refresh functionality
+ * - Session caching, rate-limit error handling, and Refresh functionality
  * - Pure client-side static execution for GitHub Pages root deployment
  */
 
@@ -24,8 +24,6 @@
   const usernameInput = document.getElementById("usernameInput");
   const analyzeBtn = document.getElementById("analyzeBtn");
   const refreshBtn = document.getElementById("refreshBtn");
-  const rateLimitDisplay = document.getElementById("rateLimitDisplay");
-  const rateDot = document.getElementById("rateDot");
 
   // Dashboard Middle Section Containers
   const welcomeCard = document.getElementById("welcomeCard");
@@ -114,24 +112,6 @@
   function hideError() {
     if (errorBanner) {
       errorBanner.style.display = "none";
-    }
-  }
-
-  /**
-   * Update Rate Limit display from live API headers.
-   */
-  function handleRateLimitUpdate(e) {
-    const data = e.detail;
-    if (!data || !rateLimitDisplay) return;
-    rateLimitDisplay.textContent = `API Quota: ${data.remaining}/${data.limit}`;
-    
-    if (rateDot) {
-      rateDot.classList.remove("is-warning", "is-exhausted");
-      if (data.remaining === 0) {
-        rateDot.classList.add("is-exhausted");
-      } else if (data.remaining <= 10) {
-        rateDot.classList.add("is-warning");
-      }
     }
   }
 
@@ -1240,9 +1220,6 @@
         }
       });
     }
-
-    // Rate limit header updates
-    window.addEventListener("badgequest:ratelimit", handleRateLimitUpdate);
 
     // Filter Buttons
     filterBtns.forEach(btn => {
