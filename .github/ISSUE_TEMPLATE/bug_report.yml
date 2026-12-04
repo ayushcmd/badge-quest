@@ -1,0 +1,49 @@
+name: "Bug report"
+description: "Report a reproducible issue in Badge Quest."
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Do not include credentials, private data or security vulnerabilities.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected component"
+      options:
+        - "Achievement tracker"
+        - "Educational game"
+        - "Cloudflare Worker"
+        - "Documentation"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Observed behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Browser, device or environment"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Redacted logs or screenshots"
+    validations:
+      required: false
