@@ -72,6 +72,10 @@
     });
   }
 
+  function uiIcon(name) {
+    return '<svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="../assets/icons/ui.svg#' + name + '"></use></svg>';
+  }
+
   function icon(name, size) {
     const px = size || 24;
     return '<svg class="icon" viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="currentColor" aria-hidden="true" focusable="false">' + ICONS[name] + "</svg>";
@@ -316,13 +320,13 @@
 
     let statusPill = "";
     if (info.state === "completed") {
-      statusPill = '<span class="pill is-done">✓ Complete</span>';
+      statusPill = '<span class="pill is-done">' + uiIcon("check") + ' Complete</span>';
     } else if (info.state === "in-progress") {
-      statusPill = '<span class="pill is-progress">⚡ In Progress</span>';
+      statusPill = '<span class="pill is-progress">' + uiIcon("zap") + ' In Progress</span>';
     } else if (info.state === "available") {
-      statusPill = '<span class="pill is-open">★ Available</span>';
+      statusPill = '<span class="pill is-open">' + uiIcon("star") + ' Available</span>';
     } else {
-      statusPill = '<span class="pill is-locked">🔒 Locked</span>';
+      statusPill = '<span class="pill is-locked">' + uiIcon("lock") + ' Locked</span>';
     }
 
     const xpLabel = info.state === "completed"
@@ -341,7 +345,7 @@
     }
 
     const levelHeader = isBoss
-      ? '<span class="level-tag is-boss">👑 Boss Level • Level ' + displayLevel + "</span>"
+      ? '<span class="level-tag is-boss">' + uiIcon("crown") + ' Boss Level • Level ' + displayLevel + "</span>"
       : '<span class="level-tag">Level ' + displayLevel + "</span>";
 
     let beaconHtml = "";
@@ -355,7 +359,7 @@
       '<div class="milestone-token is-' + info.state + (isActive ? " is-active" : "") + '">' +
       '<span class="token-level">L' + displayLevel + "</span>" +
       medal(quest.icon, !info.unlocked, false) +
-      (info.state === "completed" ? '<span class="token-check" aria-hidden="true">✓</span>' : "") +
+      (info.state === "completed" ? '<span class="token-check" aria-hidden="true">' + uiIcon("check") + '</span>' : "") +
       "</div>";
 
     const progressBarHtml = info.unlocked
@@ -460,7 +464,7 @@
     parts.push(
       '<div class="side-quest-trail-block">' +
       '<div class="side-quest-branch-label" aria-hidden="true">' +
-      '<span class="branch-pill">🌟 Optional Detour Branch</span>' +
+      '<span class="branch-pill">' + uiIcon("star") + ' Optional Detour Branch</span>' +
       "</div>" +
       '<aside class="side-quest-section clay" aria-label="Optional Side Quest: Sponsor Corner">' +
       '<div class="side-quest-lead">' +

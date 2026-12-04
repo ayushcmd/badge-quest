@@ -1817,3 +1817,8 @@ a.trail-node-card:hover .node-cta {
     animation: none !important;
   }
 }
+
+/* Shared SVG symbols; original game medals are retained. */
+.bq-ui-icon { display:inline-block; width:1em; height:1em; vertical-align:-.14em; flex:none; }
+.pill .bq-ui-icon, .level-tag .bq-ui-icon, .branch-pill .bq-ui-icon { margin-right:2px; }
+.token-check .bq-ui-icon { width:15px; height:15px; }

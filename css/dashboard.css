@@ -2709,3 +2709,18 @@ body {
 .leaderboard-clear:focus-visible, .leaderboard-analyze:focus-visible, .leaderboard-username:focus-visible { outline:2px solid #bbf452; outline-offset:3px; }
 .leaderboard-empty { padding:24px 14px; border:1px dashed rgba(255,255,255,.15); border-radius:12px; color:#a8b5ad; text-align:center; line-height:1.5; }
 @media(max-width:480px) { .leaderboard-row { grid-template-columns:28px minmax(0,1fr) auto; gap:8px; } .leaderboard-analyze { grid-column:2/-1; justify-self:end; } }
+
+/* Consistent local UI icons; badge art and branding are unchanged. */
+.bq-ui-icon { display:inline-block; width:1em; height:1em; flex:none; vertical-align:-.14em; }
+.feature-pill .icon, .trophy-icon, .next-up-header .dart-icon, .info-icon, .program-badge-icon, .welcome-icon, .error-icon { display:inline-flex; align-items:center; justify-content:center; }
+.feature-pill .icon { color:var(--green-lime); font-size:1rem; }
+.feature-pill .icon-star, .trophy-icon { color:var(--yellow-sun); }
+.feature-pill .icon-chart, .next-up-header .dart-icon, .info-icon { color:var(--green-emerald); }
+.welcome-icon { color:var(--green-lime); }
+.error-icon { color:#f87171; }
+.info-icon { font-size:1.25rem; }
+.program-badge-icon { color:var(--green-lime); width:34px; height:34px; border-radius:9px; background:rgba(187,244,82,.09); border:1px solid rgba(187,244,82,.17); font-size:1.2rem; flex:none; }
+.filter-btn .bq-ui-icon, .status-pill .bq-ui-icon, .modal-status-pill .bq-ui-icon { width:1em; height:1em; }
+.tip-check-icon .bq-ui-icon { width:10px; height:10px; }
+.tier-top-pill .bq-ui-icon { width:.9em; height:.9em; }
+.progress-remaining-line .bq-ui-icon { color:var(--green-emerald); }
