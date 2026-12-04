@@ -14,6 +14,11 @@
 (function () {
   "use strict";
 
+  // Use the same local SVG sprite as the static markup.
+  function uiIcon(name) {
+    return `<svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#${name}"></use></svg>`;
+  }
+
   // State
   let currentProfile = null;
   let currentFilter = "all";
@@ -203,12 +208,12 @@
     const internalTotal = cat.filter(a => a.category === "internal" || a.category === "restricted").length;
 
     if (countAll) countAll.textContent = `All (${cat.length})`;
-    if (countEarnable) countEarnable.textContent = `⚡ Earnable (${earnableTotal})`;
-    if (countEarned) countEarned.textContent = `✔ Earned (${earnedTotal})`;
-    if (countInProgress) countInProgress.textContent = `⏱ In Progress (${inProgTotal})`;
-    if (countRetired) countRetired.textContent = `📦 Retired (${retiredTotal})`;
-    if (countDisabled) countDisabled.textContent = `⛔ Disabled (${disabledTotal})`;
-    if (countInternal) countInternal.textContent = `🏢 Restricted / Internal (${internalTotal})`;
+    if (countEarnable) countEarnable.querySelector(".filter-label").textContent = `Earnable (${earnableTotal})`;
+    if (countEarned) countEarned.querySelector(".filter-label").textContent = `Earned (${earnedTotal})`;
+    if (countInProgress) countInProgress.querySelector(".filter-label").textContent = `In Progress (${inProgTotal})`;
+    if (countRetired) countRetired.querySelector(".filter-label").textContent = `Retired (${retiredTotal})`;
+    if (countDisabled) countDisabled.querySelector(".filter-label").textContent = `Disabled (${disabledTotal})`;
+    if (countInternal) countInternal.querySelector(".filter-label").textContent = `Restricted / Internal (${internalTotal})`;
 
     // 5. Render Grid & Profile Badges
     renderAchievementsGrid();
@@ -291,56 +296,56 @@
 
       // Status pill determination
       let statusClass = "is-locked";
-      let statusIcon = "🔒";
+      let statusIcon = "lock";
       let statusText = "Locked";
 
       if (p.status === "earned") {
         if (!item.isOneTime && p.earnedTierLevel > 0) {
           if (p.earnedTierLevel === 4) {
             statusClass = "is-tier-gold";
-            statusIcon = "🥇";
+            statusIcon = "medal";
             statusText = `x4 Gold`;
           } else if (p.earnedTierLevel === 3) {
             statusClass = "is-tier-silver";
-            statusIcon = "🥈";
+            statusIcon = "medal";
             statusText = `x3 Silver`;
           } else if (p.earnedTierLevel === 2) {
             statusClass = "is-tier-bronze";
-            statusIcon = "🥉";
+            statusIcon = "medal";
             statusText = `x2 Bronze`;
           } else {
             statusClass = "is-tier-default";
-            statusIcon = "✔";
+            statusIcon = "check";
             statusText = `x1 Default`;
           }
         } else {
           statusClass = "is-earned";
-          statusIcon = "✔";
+          statusIcon = "check";
           statusText = "Earned";
         }
       } else if (p.status === "in-progress") {
         statusClass = "is-in-progress";
-        statusIcon = "⏱";
+        statusIcon = "timer";
         statusText = "In Progress";
       } else if (p.status === "unavailable" || p.corsRestricted) {
         statusClass = "is-locked";
-        statusIcon = "🌐";
+        statusIcon = "globe";
         statusText = "Check on GitHub";
       } else if (item.category === "retired") {
         statusClass = "is-retired";
-        statusIcon = "📦";
+        statusIcon = "archive";
         statusText = "Event Ended";
       } else if (item.category === "disabled") {
         statusClass = "is-disabled";
-        statusIcon = "⛔";
+        statusIcon = "ban";
         statusText = "Disabled";
       } else if (item.category === "restricted") {
         statusClass = "is-internal";
-        statusIcon = "🔒";
+        statusIcon = "lock";
         statusText = "Restricted";
       } else if (item.category === "internal") {
         statusClass = "is-internal";
-        statusIcon = "🏢";
+        statusIcon = "building";
         statusText = "Staff Only";
       }
 
@@ -396,7 +401,7 @@
         microProgressHTML = `
           <div class="card-micro-progress" style="text-align: center;">
             <a class="badge-cors-notice" href="https://github.com/${encodeURIComponent(currentProfile.username)}?tab=achievements" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
-              Inspect on GitHub ↗
+              Inspect on GitHub ${uiIcon("external")}
             </a>
           </div>
         `;
@@ -415,7 +420,7 @@
 
           <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
             <span class="status-pill ${statusClass}">
-              <span>${statusIcon}</span>
+              ${uiIcon(statusIcon)}
               <span>${statusText}</span>
             </span>
             ${microProgressHTML}
@@ -434,7 +439,7 @@
     profileBadgesGrid.innerHTML = window.PROFILE_BADGES.map(b => `
       <div class="program-badge-card">
         <div class="program-card-header">
-          <span class="program-badge-icon">${b.icon}</span>
+          <span class="program-badge-icon">${uiIcon(b.icon)}</span>
           <span class="program-badge-pill">${b.badgeLabel}</span>
         </div>
         <h4 class="program-badge-title">${b.name}</h4>
@@ -612,31 +617,31 @@
         if (item.tiers && item.tiers.length > 1) {
           const tierName = p.earnedTierName || (item.tiers[p.earnedTierLevel - 1] ? item.tiers[p.earnedTierLevel - 1].name : "Earned");
           const tierClass = `tier-${tierName.toLowerCase()}`;
-          return `<span class="modal-status-pill ${tierClass}">🏆 x${p.earnedTierLevel} ${tierName} Earned</span>`;
+          return `<span class="modal-status-pill ${tierClass}">${uiIcon("trophy")} x${p.earnedTierLevel} ${tierName} Earned</span>`;
         }
-        return `<span class="modal-status-pill status-earned">✔ Earned</span>`;
+        return `<span class="modal-status-pill status-earned">${uiIcon("check")} Earned</span>`;
       }
       if (p.status === "in-progress") {
-        return `<span class="modal-status-pill status-progress">⏱ In Progress</span>`;
+        return `<span class="modal-status-pill status-progress">${uiIcon("timer")} In Progress</span>`;
       }
-      return `<span class="modal-status-pill status-locked">🔒 Locked</span>`;
+      return `<span class="modal-status-pill status-locked">${uiIcon("lock")} Locked</span>`;
     }
     if (item.category === "disabled") {
-      return `<span class="modal-status-pill status-disabled">⛔ Disabled</span>`;
+      return `<span class="modal-status-pill status-disabled">${uiIcon("ban")} Disabled</span>`;
     }
     if (item.category === "retired") {
       if (p.status === "earned") {
-        return `<span class="modal-status-pill status-earned">✔ Earned (Historical Event)</span>`;
+        return `<span class="modal-status-pill status-earned">${uiIcon("check")} Earned (Historical Event)</span>`;
       }
-      return `<span class="modal-status-pill status-retired">📦 Retired</span>`;
+      return `<span class="modal-status-pill status-retired">${uiIcon("archive")} Retired</span>`;
     }
     if (item.category === "restricted") {
-      return p.status === "earned" ? `<span class="modal-status-pill status-earned">✔ Observed on profile</span>` : `<span class="modal-status-pill status-internal">🔒 Restricted</span>`;
+      return p.status === "earned" ? `<span class="modal-status-pill status-earned">${uiIcon("check")} Observed on profile</span>` : `<span class="modal-status-pill status-internal">${uiIcon("lock")} Restricted</span>`;
     }
     if (item.category === "internal") {
-      return `<span class="modal-status-pill status-internal">🏢 GitHub Staff Only</span>`;
+      return `<span class="modal-status-pill status-internal">${uiIcon("building")} GitHub Staff Only</span>`;
     }
-    return `<span class="modal-status-pill status-locked">🔒 Unavailable</span>`;
+    return `<span class="modal-status-pill status-locked">${uiIcon("lock")} Unavailable</span>`;
   }
 
   function renderProgressCard(item, p, confidenceLevel, isEarned) {
@@ -660,25 +665,25 @@
         bigCounterHTML = `<span class="current-num">${countVal}</span> <span class="divider-num">/</span> <span class="target-num">${topThresh.toLocaleString()}</span>`;
         trackWidth = 100;
         pctLabel = "100%";
-        remainingHTML = `🏆 <strong>Max Tier Complete</strong> · ${p.earnedTierName} milestone unlocked`;
+        remainingHTML = `${uiIcon("trophy")} <strong>Max Tier Complete</strong> · ${p.earnedTierName} milestone unlocked`;
       } else if (p.currentCount !== null && p.currentCount !== undefined && p.nextThreshold !== null) {
         bigCounterHTML = `<span class="current-num">${p.currentCount.toLocaleString()}</span> <span class="divider-num">/</span> <span class="target-num">${p.nextThreshold.toLocaleString()}</span>`;
         trackWidth = Math.min(100, Math.max(0, p.progressPercent || 0));
         pctLabel = `${trackWidth}%`;
         const nextName = p.nextTier ? `x${p.nextTier.tier} ${p.nextTier.name}` : "Next Tier";
-        remainingHTML = `🎯 <strong>${p.remainingCount.toLocaleString()} more</strong> ${shortMetric} to reach ${nextName}.`;
+        remainingHTML = `${uiIcon("target")} <strong>${p.remainingCount.toLocaleString()} more</strong> ${shortMetric} to reach ${nextName}.`;
       } else if (isEarned) {
         bigCounterHTML = `<span class="current-num">${p.earnedTierName}</span> <span class="divider-num">Tier</span>`;
         trackWidth = Math.min(100, Math.max(0, p.progressPercent || 0));
         pctLabel = `${trackWidth}%`;
         const nextName = p.nextTier ? `x${p.nextTier.tier} ${p.nextTier.name}` : "Next Tier";
-        remainingHTML = `🎯 Target next: ${nextName}`;
+        remainingHTML = `${uiIcon("target")} Target next: ${nextName}`;
       } else {
         const firstThresh = item.tiers[0].threshold;
         bigCounterHTML = `<span class="current-num">0</span> <span class="divider-num">/</span> <span class="target-num">${firstThresh.toLocaleString()}</span>`;
         trackWidth = 0;
         pctLabel = "0%";
-        remainingHTML = `🎯 <strong>${firstThresh.toLocaleString()} more</strong> ${shortMetric} to reach x1 ${item.tiers[0].name}.`;
+        remainingHTML = `${uiIcon("target")} <strong>${firstThresh.toLocaleString()} more</strong> ${shortMetric} to reach x1 ${item.tiers[0].name}.`;
       }
 
       return `
@@ -731,7 +736,7 @@
             <span class="modal-progress-pct">${isUnlocked ? '100%' : '0%'}</span>
           </div>
           <div class="progress-remaining-line">
-            ${isUnlocked ? '🏆 <strong>Milestone Complete</strong> · Verified on GitHub profile' : '🎯 Complete the required action to unlock this achievement.'}
+            ${uiIcon(isUnlocked ? "trophy" : "target")} ${isUnlocked ? '<strong>Milestone Complete</strong> · Verified on GitHub profile' : 'Complete the required action to unlock this achievement.'}
           </div>
         </div>
       `;
@@ -748,11 +753,11 @@
             <span class="confidence-pill confidence-disabled">DISABLED</span>
           </div>
           <div class="progress-big-counter">
-            <span class="current-num" style="color: #f87171; font-size: 1.85rem;">⛔ Inactive</span>
+            <span class="current-num" style="color: #f87171; font-size: 1.85rem;">${uiIcon("ban")} Inactive</span>
           </div>
           <div class="progress-activity-label">Experimental feature tested by GitHub</div>
           <div class="progress-remaining-line" style="color: #94a3b8;">
-            ℹ️ <strong>Disabled by GitHub.</strong> Not active for new accounts; preserved for historical records only.
+            ${uiIcon("info")} <strong>Disabled by GitHub.</strong> Not active for new accounts; preserved for historical records only.
           </div>
         </div>
       `;
@@ -771,12 +776,12 @@
           </div>
           <div class="progress-big-counter">
             <span class="current-num" style="${isUnlocked ? 'color: #38bdf8;' : 'color: #94a3b8; font-size: 1.85rem;'}">
-              ${isUnlocked ? '✔ Contributor' : '📦 Event Ended'}
+              ${uiIcon(isUnlocked ? "check" : "archive")} ${isUnlocked ? "Contributor" : "Event Ended"}
             </span>
           </div>
           <div class="progress-activity-label">${isUnlocked ? 'Verified historical milestone contributor' : 'Official event milestone permanently closed'}</div>
           <div class="progress-remaining-line">
-            ${isUnlocked ? '🏆 <strong>Historical contributor verified.</strong>' : 'ℹ️ <strong>Event concluded.</strong> Preserved for accounts that contributed during the snapshot.'}
+            ${uiIcon(isUnlocked ? "trophy" : "info")} ${isUnlocked ? '<strong>Historical contributor verified.</strong>' : '<strong>Event concluded.</strong> Preserved for accounts that contributed during the snapshot.'}
           </div>
         </div>
       `;
@@ -796,11 +801,11 @@
             <span class="confidence-pill confidence-internal" style="background: rgba(45, 212, 191, 0.15); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35);">STAFF ONLY</span>
           </div>
           <div class="progress-big-counter">
-            <span class="current-num" style="color: #2dd4bf; font-size: 1.85rem;">🏢 GitHub Staff</span>
+            <span class="current-num" style="color: #2dd4bf; font-size: 1.85rem;">${uiIcon("building")} GitHub Staff</span>
           </div>
           <div class="progress-activity-label">Exclusive internal employee milestone</div>
           <div class="progress-remaining-line" style="color: #94a3b8;">
-            ℹ️ <strong>Reserved for GitHub staff.</strong> Excluded from public completion totals.
+            ${uiIcon("info")} <strong>Reserved for GitHub staff.</strong> Excluded from public completion totals.
           </div>
         </div>
       `;
@@ -824,10 +829,10 @@
 
         if (isCurrent) {
           cardClass += ` is-current is-${t.name.toLowerCase()}`;
-          topPill = `✔ x${tierNum}`;
+          topPill = `${uiIcon("check")} x${tierNum}`;
         } else if (isPassed) {
           cardClass += " is-passed";
-          topPill = `✔ x${tierNum}`;
+          topPill = `${uiIcon("check")} x${tierNum}`;
         } else if (isNext) {
           cardClass += " is-next";
           topPill = `x${tierNum}`;
@@ -873,7 +878,7 @@
           <div class="single-tier-panel">
             <div class="single-tier-status-box ${isUnlocked ? 'is-earned' : ''}">
               <div>
-                <div class="single-tier-title">${isUnlocked ? '✔ Milestone Unlocked & Verified' : '🔒 Single Milestone Requirement'}</div>
+                <div class="single-tier-title">${uiIcon(isUnlocked ? "check" : "lock")} ${isUnlocked ? "Milestone Unlocked & Verified" : "Single Milestone Requirement"}</div>
                 <div class="single-tier-desc">${item.officialRule}</div>
               </div>
               <div style="text-align: right; font-weight: 700; font-size: 0.85rem; color: ${isUnlocked ? '#4ade80' : '#94a3b8'};">
@@ -1006,7 +1011,7 @@
 
     const tipsHTML = tips.map(t => `
       <li>
-        <span class="tip-check-icon">✔</span>
+        <span class="tip-check-icon">${uiIcon("check")}</span>
         <span>${t}</span>
       </li>
     `).join("");

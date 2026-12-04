@@ -191,15 +191,15 @@
         <!-- 3 Feature Pills -->
         <div class="feature-badges" aria-label="Features">
           <div class="feature-pill">
-            <span class="icon">⚡</span>
+            <span class="icon icon-zap"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#zap"></use></svg></span>
             <span>Instant Analysis</span>
           </div>
           <div class="feature-pill">
-            <span class="icon">📊</span>
+            <span class="icon icon-chart"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#chart"></use></svg></span>
             <span>Progress Tracking</span>
           </div>
           <div class="feature-pill">
-            <span class="icon">⭐</span>
+            <span class="icon icon-star"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#star"></use></svg></span>
             <span>All Achievements</span>
           </div>
         </div>
@@ -234,7 +234,7 @@
     <main class="dashboard-row" id="dashboardRow" role="main">
       <!-- Welcome Guide Card (Shown before any search is made) -->
       <section class="welcome-card" id="welcomeCard" aria-label="Welcome Guide">
-        <div class="welcome-icon">⚡</div>
+        <div class="welcome-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#zap"></use></svg></div>
         <h2 class="welcome-title">Ready to Track Your <span class="highlight">GitHub Achievements</span>?</h2>
         <p class="welcome-desc">
           Enter any public GitHub username above and click <strong>Analyze</strong> to inspect live repositories, verify your Starstruck achievement tier, and explore all current and historical GitHub achievement milestones.
@@ -249,7 +249,7 @@
 
       <!-- Error State Banner (Shown on 404, rate limits, or network errors) -->
       <section class="error-banner" id="errorBanner" style="display: none;" role="alert">
-        <div class="error-icon">⚠️</div>
+        <div class="error-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#alert"></use></svg></div>
         <div class="error-content">
           <h3 id="errorTitle">Could not analyze profile</h3>
           <p id="errorMessage">Error details will appear here.</p>
@@ -323,7 +323,7 @@
       <section class="glass-card overview-card" id="overviewCard" style="display: none;" aria-label="Achievement Overview">
         <div class="overview-header">
           <div class="overview-title-group">
-            <span class="trophy-icon">🏆</span>
+            <span class="trophy-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#trophy"></use></svg></span>
             <h2 class="overview-title">Achievement Overview</h2>
           </div>
           <div id="overviewRatio" class="overview-ratio">0 / 7 Earned</div>
@@ -341,7 +341,7 @@
         <div class="metric-subcards">
           <!-- 1. Earned -->
           <div class="metric-box is-earned">
-            <div class="metric-badge-icon">✔</div>
+            <div class="metric-badge-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#check-circle"></use></svg></div>
             <div class="metric-content">
               <span id="metricEarned" class="metric-val">0</span>
               <span class="metric-name">Earned</span>
@@ -350,7 +350,7 @@
 
           <!-- 2. Remaining -->
           <div class="metric-box is-remaining">
-            <div class="metric-badge-icon">✦</div>
+            <div class="metric-badge-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#remaining"></use></svg></div>
             <div class="metric-content">
               <span id="metricRemaining" class="metric-val">7</span>
               <span class="metric-name">Remaining</span>
@@ -359,7 +359,7 @@
 
           <!-- 3. Collection -->
           <div class="metric-box is-collection">
-            <div class="metric-badge-icon">📊</div>
+            <div class="metric-badge-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#chart"></use></svg></div>
             <div class="metric-content">
               <span id="metricCollection" class="metric-val">0%</span>
               <span class="metric-name">Collection</span>
@@ -371,7 +371,7 @@
       <!-- Card 3: Next Up Card -->
       <section class="glass-card next-up-card" id="nextUpCard" style="display: none;" aria-label="Next Up Achievement">
         <div class="next-up-header">
-          <span class="dart-icon">🎯</span>
+          <span class="dart-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#target"></use></svg></span>
           <span>Next Up</span>
         </div>
 
@@ -413,12 +413,12 @@
         <!-- Filter Buttons -->
         <div class="filter-group" role="tablist" aria-label="Filter Achievements">
           <button type="button" class="filter-btn is-active" data-filter="all" id="countAll">All (15)</button>
-          <button type="button" class="filter-btn" data-filter="earnable" id="countEarnable">⚡ Earnable (7)</button>
-          <button type="button" class="filter-btn" data-filter="earned" id="countEarned">✔ Earned (0)</button>
-          <button type="button" class="filter-btn" data-filter="in-progress" id="countInProgress">⏱ In Progress (0)</button>
-          <button type="button" class="filter-btn" data-filter="retired" id="countRetired">📦 Retired (2)</button>
-          <button type="button" class="filter-btn" data-filter="disabled" id="countDisabled">⛔ Disabled (2)</button>
-          <button type="button" class="filter-btn" data-filter="internal" id="countInternal">🏢 Restricted / Internal (4)</button>
+          <button type="button" class="filter-btn" data-filter="earnable" id="countEarnable"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#zap"></use></svg><span class="filter-label">Earnable (7)</span></button>
+          <button type="button" class="filter-btn" data-filter="earned" id="countEarned"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#check"></use></svg><span class="filter-label">Earned (0)</span></button>
+          <button type="button" class="filter-btn" data-filter="in-progress" id="countInProgress"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#timer"></use></svg><span class="filter-label">In Progress (0)</span></button>
+          <button type="button" class="filter-btn" data-filter="retired" id="countRetired"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#archive"></use></svg><span class="filter-label">Retired (2)</span></button>
+          <button type="button" class="filter-btn" data-filter="disabled" id="countDisabled"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#ban"></use></svg><span class="filter-label">Disabled (2)</span></button>
+          <button type="button" class="filter-btn" data-filter="internal" id="countInternal"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#building"></use></svg><span class="filter-label">Restricted / Internal (4)</span></button>
         </div>
       </div>
 
@@ -434,7 +434,7 @@
     <section class="profile-badges-section" id="profileBadgesSection" aria-label="GitHub Profile and Program Badges">
       <div class="section-toolbar">
         <div class="section-heading-group">
-          <span class="info-icon" style="font-size: 1.25rem;">🛡️</span>
+          <span class="info-icon"><svg class="bq-ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/ui.svg#shield"></use></svg></span>
           <div>
             <h3 class="section-title" style="font-size: 1.15rem;">GitHub Profile & Program Badges</h3>
             <p class="section-subtitle" style="font-size: 0.8rem; color: #94a3b8; margin-top: 2px;">
