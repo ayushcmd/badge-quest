@@ -2724,3 +2724,38 @@ body {
 .tip-check-icon .bq-ui-icon { width:10px; height:10px; }
 .tier-top-pill .bq-ui-icon { width:.9em; height:.9em; }
 .progress-remaining-line .bq-ui-icon { color:var(--green-emerald); }
+
+/* About dialog — isolated from the homepage and other modal layouts. */
+#genericModalBackdrop.is-about .modal-card { width:min(720px,100%); padding:28px; }
+#genericModalBackdrop.is-about #genericModalTitle { padding-right:42px; }
+.about-content { display:grid; gap:20px; min-width:0; }
+.about-brand { display:flex; gap:16px; align-items:center; }
+.about-brand img { width:80px; height:80px; object-fit:contain; flex:none; background:rgba(187,244,82,.07); border:1px solid rgba(187,244,82,.18); border-radius:18px; }
+.about-eyebrow { color:var(--green-lime); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.about-headline { margin:4px 0 6px; font-size:1.25rem; font-weight:800; color:var(--text-white); line-height:1.3; }
+.about-copy { color:#b5c1b9; line-height:1.65; font-size:.86rem; margin:0; }
+.about-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.about-facts div { display:grid; gap:4px; padding:12px; border:1px solid rgba(255,255,255,.10); border-radius:12px; background:rgba(255,255,255,.035); }
+.about-facts strong { color:var(--green-lime); font-size:1.3rem; }
+.about-facts span { font-size:.72rem; color:#a8b5ad; line-height:1.35; }
+.about-section { display:grid; gap:10px; padding-top:17px; border-top:1px solid rgba(255,255,255,.10); }
+.about-section h3 { display:flex; gap:7px; align-items:center; font-size:1rem; color:var(--text-white); margin:0; }
+.about-section h3 .bq-ui-icon { color:var(--green-lime); }
+.about-tools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.about-tools article { display:flex; flex-direction:column; gap:8px; min-width:0; padding:12px; border:1px solid rgba(255,255,255,.10); border-radius:12px; background:rgba(255,255,255,.035); }
+.about-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; color:var(--green-lime); background:rgba(187,244,82,.10); font-size:1.1rem; }
+.about-tools h4 { font-size:.86rem; color:var(--text-white); margin:0; line-height:1.4; }
+.about-tools p { font-size:.78rem; line-height:1.55; color:#b5c1b9; margin:0; }
+.about-content a { color:var(--green-lime); text-decoration:none; overflow-wrap:anywhere; }
+.about-content a:hover { text-decoration:underline; }
+.about-content a:focus-visible, #genericModalCloseBtn:focus-visible { outline:2px solid var(--green-lime); outline-offset:3px; }
+.about-tools a, .about-text-link { font-size:.78rem; font-weight:700; justify-self:start; }
+.about-tools a { margin-top:auto; padding-top:4px; }
+.about-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.about-links a { display:flex; gap:6px; align-items:center; justify-content:center; text-align:center; padding:10px; min-width:0; border:1px solid rgba(255,255,255,.15); border-radius:9px; color:#e0e8e2; font-size:.8rem; font-weight:700; }
+.about-links a.about-primary { color:var(--text-dark); background:var(--green-lime); border-color:var(--green-lime); }
+.about-footer { display:grid; gap:7px; border-top:1px solid rgba(255,255,255,.10); padding-top:14px; color:#a8b5ad; font-size:.73rem; line-height:1.5; }
+.about-footer p { margin:0; }
+.about-footer div { display:flex; flex-wrap:wrap; gap:14px; }
+@media(max-width:540px) { #genericModalBackdrop.is-about .modal-card { padding:18px; } .about-brand { gap:12px; } .about-brand img { width:58px; height:58px; } .about-headline { font-size:1.08rem; } .about-tools { grid-template-columns:1fr; } .about-facts div { padding:9px; } }
+@media(max-width:340px) { .about-links { grid-template-columns:1fr; } .about-facts { gap:4px; } .about-facts span { font-size:.65rem; } }

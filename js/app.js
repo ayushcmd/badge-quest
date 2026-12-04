@@ -1194,16 +1194,84 @@
     genericModalBody.append(list, make("p", "leaderboard-note", "Saved snapshots, not live standings. Hidden or unavailable achievements may make counts incomplete. Equal badge and tier totals share a rank. History stays in this browser; clearing it removes the saved entries."));
   }
 
-  function openGenericModal(title, bodyHTML) {
+  function renderAbout() {
+    const catalogue = window.ACHIEVEMENT_CATALOGUE || [];
+    const earnable = catalogue.filter(item => item.category === "earnable").length;
+    const repoUrl = "https://github.com/ayushcmd/badge-quest";
+    openGenericModal("About Badge Quest", `
+      <div class="about-content">
+        <header class="about-brand">
+          <img src="assets/icons/icon-192.png" alt="" width="80" height="80">
+          <div>
+            <span class="about-eyebrow">Open-source project</span>
+            <p class="about-headline">Discover your GitHub achievements.</p>
+            <p class="about-copy">Explore your public badges, understand milestone tiers and learn how to contribute meaningfully.</p>
+          </div>
+        </header>
+        <div class="about-facts">
+          <div><strong>${earnable}</strong><span>Public earning targets</span></div>
+          <div><strong>${catalogue.length}</strong><span>Catalogue entries</span></div>
+          <div><strong>MIT</strong><span>Source code license</span></div>
+        </div>
+        <section class="about-section" aria-labelledby="about-tools">
+          <h3 id="about-tools">Explore Badge Quest</h3>
+          <div class="about-tools">
+            <article><span class="about-icon">${uiIcon("trophy")}</span><h4>Achievement tracker</h4><p>Analyze public profiles, inspect earned tiers and explore your next milestone.</p></article>
+            <article><span class="about-icon">${uiIcon("graduation")}</span><h4>Learning game</h4><p>Explore interactive quests, quizzes and tier planning at your own pace.</p><a href="docs/">Play the game ${uiIcon("external")}</a></article>
+            <article><span class="about-icon">${uiIcon("chart")}</span><h4>Search leaderboard</h4><p>Compare analyzed profiles by public badges and tier points in your own browser.</p></article>
+          </div>
+        </section>
+        <section class="about-section" aria-labelledby="about-data">
+          <h3 id="about-data">${uiIcon("info")} How the data works</h3>
+          <p class="about-copy">The tracker uses GitHub's public REST API and an optional Cloudflare Worker that reads public achievement pages. GitHub does not offer a dedicated official achievements REST API.</p>
+          <p class="about-copy">Observed badges and estimated progress are not equivalent. Hidden achievements, rate limits, cached results and upstream changes can make counts incomplete. Finishing Touch has unconfirmed public eligibility and is excluded from public completion.</p>
+          <a class="about-text-link" href="${repoUrl}/blob/main/API.md" target="_blank" rel="noopener noreferrer">Technical documentation ${uiIcon("external")}</a>
+        </section>
+        <section class="about-section" aria-labelledby="about-privacy">
+          <h3 id="about-privacy">${uiIcon("shield-check")} Privacy &amp; fair play</h3>
+          <p class="about-copy">No GitHub sign-in or personal access token is required. Searched usernames are sent to GitHub and the Worker. Profile snapshots use a 15-minute browser session cache; the Worker may cache public results for 15 minutes. The leaderboard and learning progress are stored in this browser, not a shared ranking database. You can clear leaderboard history from its dialog.</p>
+          <p class="about-copy">Earn achievements through genuine collaboration, not spam, fake stars or manufactured activity. Badge counts are not a measure of developer skill.</p>
+          <a class="about-text-link" href="${repoUrl}/blob/main/guides/11-fair-play.md" target="_blank" rel="noopener noreferrer">Fair-play guidelines ${uiIcon("external")}</a>
+        </section>
+        <section class="about-section" aria-labelledby="about-community">
+          <h3 id="about-community">Built for the community</h3>
+          <p class="about-copy">Maintained by <a href="https://github.com/ayushcmd" target="_blank" rel="noopener noreferrer">@ayushcmd</a> and open to contributions. Built with HTML, CSS and vanilla JavaScript, hosted on GitHub Pages with a Cloudflare Worker for public-data detection.</p>
+          <div class="about-links">
+            <a class="about-primary" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${uiIcon("star")} View on GitHub ${uiIcon("external")}</a>
+            <a href="${repoUrl}/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue ${uiIcon("external")}</a>
+            <a href="${repoUrl}/blob/main/.github/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute ${uiIcon("external")}</a>
+            <a href="${repoUrl}/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener noreferrer">Support ${uiIcon("external")}</a>
+          </div>
+        </section>
+        <footer class="about-footer">
+          <p>Independent project. Not affiliated with or endorsed by GitHub, Inc.</p>
+          <div><a href="${repoUrl}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a><a href="${repoUrl}/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">Attribution</a><a href="${repoUrl}/blob/main/guides/sources.md" target="_blank" rel="noopener noreferrer">Sources</a></div>
+        </footer>
+      </div>
+    `, "about");
+  }
+
+  let genericReturnFocus = null;
+
+  function openGenericModal(title, bodyHTML, variant = "default") {
+    if (!genericModalBackdrop.classList.contains("is-open")) genericReturnFocus = document.activeElement;
+    genericModalBackdrop.classList.toggle("is-about", variant === "about");
     genericModalTitle.textContent = title;
     genericModalBody.innerHTML = bodyHTML;
+    genericModalBackdrop.inert = false;
     genericModalBackdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    genericModalBackdrop.querySelector(".modal-card").scrollTop = 0;
+    genericModalCloseBtn.focus();
   }
 
   function closeGenericModal() {
-    genericModalBackdrop.classList.remove("is-open");
+    if (!genericModalBackdrop.classList.contains("is-open")) return;
+    genericModalBackdrop.classList.remove("is-open", "is-about");
+    genericModalBackdrop.inert = true;
     document.body.style.overflow = "";
+    if (genericReturnFocus?.isConnected) genericReturnFocus.focus();
+    genericReturnFocus = null;
   }
 
   /**
@@ -1275,11 +1343,23 @@
       if (e.target === genericModalBackdrop) closeGenericModal();
     });
 
-    // Escape Key to close modals
+    // Escape closes the active dialog; Tab stays inside the generic dialog.
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+      if (genericModalBackdrop.classList.contains("is-open")) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeGenericModal();
+        } else if (e.key === "Tab") {
+          const controls = [...genericModalBackdrop.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(node => node.getClientRects().length);
+          const first = controls[0], last = controls[controls.length - 1];
+          if (!first) return;
+          if (!genericModalBackdrop.contains(document.activeElement) || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          }
+        }
+      } else if (e.key === "Escape") {
         closeBadgeModal();
-        closeGenericModal();
       }
     });
 
@@ -1299,17 +1379,7 @@
           renderLeaderboard();
         } else if (target === "about") {
           e.preventDefault();
-          openGenericModal("About Badge Quest", `
-            <p style="color:#cbd5e1; line-height:1.6; margin-bottom:14px;">
-              <strong>Badge Quest</strong> is a community learning platform and real-time GitHub Achievement Tracker designed to celebrate open-source builders.
-            </p>
-            <p style="color:#cbd5e1; line-height:1.6; margin-bottom:14px;">
-              <strong>Fair Play & Privacy Notice:</strong> Badge Quest analyzes publicly available profile metrics via the official GitHub REST API. GitHub does not provide an official dedicated achievements REST API. Cross-origin browser restrictions prevent static sites from scraping internal GitHub HTML fragments directly. Starstruck is calculated directly from public repository stars.
-            </p>
-            <p style="color:#94a3b8; font-size:0.85rem;">
-              Built with pure HTML5, CSS3, and Vanilla JavaScript. Fully compatible with GitHub Pages root deployment.
-            </p>
-          `);
+          renderAbout();
         }
       });
     });

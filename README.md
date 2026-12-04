@@ -4,9 +4,9 @@ A community learning platform and real-time GitHub Achievement Tracker: discover
 
 [Open Badge Quest tracker](https://ayushcmd.github.io/badge-quest/) · [Play the learning game](https://ayushcmd.github.io/badge-quest/docs/)
 
-Hosted statically on **GitHub Pages** with **100% client-side HTML5, CSS3, and Vanilla JavaScript**.
+The static frontend is hosted on **GitHub Pages** with **HTML5, CSS3, and Vanilla JavaScript**. A lightweight Cloudflare Worker supplements public achievement detection, with a browser-only fallback when unavailable.
 
-No login, no Personal Access Token (PAT), no backend, and no third-party trackers required.
+No GitHub login or Personal Access Token (PAT) is required.
 
 ---
 
@@ -38,7 +38,7 @@ Repeated searches update the same username case-insensitively. Use Analyze to re
 - **Frontend:** Pure HTML5, CSS3, Vanilla JavaScript ES6+.
 - **Dependencies:** Zero external npm packages, frameworks, or build steps.
 - **Deployment:** GitHub Pages served from the **repository root** (`/`).
-- **API:** Official GitHub REST API (`https://api.github.com/`).
+- **API:** Official GitHub REST API (`https://api.github.com/`) and an optional [Cloudflare Worker](cloudflare-worker/README.md) for public achievement-page detection.
 - **Documentation:** See [API.md](API.md) for full technical architecture and specifications.
 
 ### Running Locally
