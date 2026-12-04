@@ -59,10 +59,9 @@ Badge Quest dynamically captures and responds to rate limit headers returned by 
 - `x-ratelimit-reset`: Unix epoch timestamp when the rate limit window resets.
 
 ### Handling Strategy:
-1. **Live Header Indicator:** The top navigation bar displays a live quota indicator (e.g. `API Quota: 58/60`).
-2. **Visual Warning:** When quota drops to 10 or fewer requests, the indicator turns yellow; when exhausted (0), it turns red.
-3. **HTTP 403 / 429 Handling:** When the limit is reached, Badge Quest catches the error, parses the reset timestamp, and displays an exact friendly countdown (e.g. `Rate limit reached. Resets at 3:45 PM`).
-4. **Zero Token Requirement:** Badge Quest never prompts users to provide their own Personal Access Token (PAT).
+1. **Internal Header Tracking:** The API client tracks remaining quota and reset time internally without displaying a persistent navigation indicator.
+2. **HTTP 403 / 429 Handling:** Profile requests that return a rate-limit error surface a friendly message with the approximate reset time when available.
+3. **Zero Token Requirement:** Badge Quest never prompts users to provide their own Personal Access Token (PAT).
 
 ---
 

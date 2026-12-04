@@ -23,7 +23,7 @@ No login, no Personal Access Token (PAT), no backend, and no third-party tracker
 - **Separate Program Badges (5):** Informational cards for GitHub Developer Program Member, GitHub Pro, Security Bug Bounty Hunter, Campus Expert, and Security Advisory Credit.
 - **Multi-Tier Milestone Calculations:** Computes exact tiers (x1 Default, x2 Bronze, x3 Silver, x4 Gold), remaining units to the next milestone, and maximum tier completions.
 - **Honest Browser CORS Disclosure:** Explains browser cross-origin boundaries on static sites and provides direct one-click links to your GitHub profile achievements page (`?tab=achievements`).
-- **Quota Management & Caching:** Live rate limit quota pill, graceful 403 handling with reset countdown, and 15-minute in-browser caching with a manual Refresh button.
+- **Quota Management & Caching:** Rate-limit error handling with reset-time guidance and 15-minute in-browser caching with a manual Refresh button.
 
 ---
 
