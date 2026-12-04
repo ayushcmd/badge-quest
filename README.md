@@ -27,6 +27,12 @@ No login, no Personal Access Token (PAT), no backend, and no third-party tracker
 
 ---
 
+## Search leaderboard
+
+Successfully analyzed public profiles are saved in a browser-local leaderboard (up to 100 recent unique usernames). Ranking uses observed earned public achievement count, then earned tier points (default 1, bronze 2, silver 3, gold 4; single-tier 1). Equal totals share a rank. Hidden or unavailable achievements may make snapshots incomplete; this is not a verified global GitHub ranking.
+
+Repeated searches update the same username case-insensitively. Use Analyze to refresh an entry or Clear history to remove the saved leaderboard. Test/example profiles and failed searches are excluded. No shared database, account, or cross-device synchronization is used.
+
 ## 🛠️ Technology Stack & Hosting
 
 - **Frontend:** Pure HTML5, CSS3, Vanilla JavaScript ES6+.
