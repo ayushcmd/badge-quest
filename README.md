@@ -98,6 +98,16 @@ For third-party acknowledgments, research credits, and intellectual property not
 
 ---
 
+## Community
+
+- [Contributing](.github/CONTRIBUTING.md)
+- [Code of Conduct](.github/CODE_OF_CONDUCT.md)
+- [Support](.github/SUPPORT.md)
+- [Security](.github/SECURITY.md)
+- [Accessibility](.github/ACCESSIBILITY.md)
+
+---
+
 ## 📄 License
 
 Badge Quest source code and documentation are released under the [MIT License](LICENSE).  

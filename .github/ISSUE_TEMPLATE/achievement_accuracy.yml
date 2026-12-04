@@ -1,0 +1,51 @@
+name: "Achievement accuracy report"
+description: "Correct a badge rule, tier, status or detection result."
+title: "[Accuracy]: "
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Do not include credentials, private data or security vulnerabilities.
+  - type: input
+    id: badge
+    attributes:
+      label: "Achievement or program badge name"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected component"
+      options:
+        - "Tracker result"
+        - "Achievement catalogue"
+        - "Learning game or quiz"
+        - "Written guide"
+        - "Worker parsing"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Current rule or reported result"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected rule, tier or status"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Evidence and source links"
+      description: "Provide public GitHub documentation, public profile evidence or a clearly identified community observation."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Public username or synthetic example, observation date and limitations"
+    validations:
+      required: false
