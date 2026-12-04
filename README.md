@@ -16,7 +16,7 @@
 
   <img src="assets/readme/tech-stack.svg" alt="HTML5 · CSS3 · JavaScript · GitHub Pages · Cloudflare Workers" width="660">
 
-  <p><sub>Open source · MIT licensed · No GitHub sign-in required</sub></p>
+  <p><sub>Open source · Apache-2.0 licensed · No GitHub sign-in required</sub></p>
 </div>
 
 ---
@@ -173,7 +173,9 @@ badge-quest/
 ├── sitemap.xml           Search discovery
 ├── API.md                API reference
 ├── ATTRIBUTION.md        Third-party credits
-└── LICENSE               MIT license
+├── LICENSES/             Historical MIT license and notices
+├── NOTICE                Copyright and attribution notices
+└── LICENSE               Apache License 2.0
 ```
 
 ## Learn and contribute
@@ -201,7 +203,9 @@ Contributions that improve accuracy, accessibility, documentation and usability 
 
 ## License and attribution
 
-Badge Quest source code and documentation are released under the [MIT License](LICENSE). Third-party badge artwork and trademarks remain subject to their respective owners' rights; see [Attribution](ATTRIBUTION.md) for acknowledgments and research credits.
+Badge Quest is distributed under the [Apache License, Version 2.0](LICENSE). New project contributions are licensed under Apache-2.0 unless explicitly agreed otherwise. Earlier MIT-licensed material retains its original permissions and copyright notice; see [historical MIT license](LICENSES/MIT-previous.txt) and [NOTICE](NOTICE).
+
+Third-party badge artwork and trademarks remain subject to their respective owners' rights; see [Attribution](ATTRIBUTION.md) for acknowledgments and research credits.
 
 Badge Quest is an independent community project, not affiliated with or endorsed by GitHub, Inc.
 

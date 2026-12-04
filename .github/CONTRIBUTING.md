@@ -50,4 +50,4 @@ There is no repository-wide test command currently configured. For JavaScript ch
 
 Search existing issues first. Discuss substantial changes before starting. Keep changes focused, describe expected behavior and actual verification, cite evidence for accuracy corrections and attach screenshots for visual changes. Clearly disclose untested cases.
 
-Contribute only material you have permission to submit under the [MIT License](../LICENSE). Preserve [attribution](../ATTRIBUTION.md) and applicable third-party terms.
+Contribute only material you have permission to submit under the [Apache License, Version 2.0](../LICENSE). Unless explicitly agreed otherwise, contributions intentionally submitted for inclusion are provided under Apache-2.0. Preserve [NOTICE](../NOTICE), [attribution](../ATTRIBUTION.md), the [historical MIT notice](../LICENSES/MIT-previous.txt), and applicable third-party terms.
