@@ -2,6 +2,8 @@
 
 A community learning platform and real-time GitHub Achievement Tracker: discover what each achievement needs, track your public progress honestly, and inspect milestone tiers.
 
+[Open Badge Quest tracker](https://ayushcmd.github.io/badge-quest/) · [Play the learning game](https://ayushcmd.github.io/badge-quest/docs/)
+
 Hosted statically on **GitHub Pages** with **100% client-side HTML5, CSS3, and Vanilla JavaScript**.
 
 No login, no Personal Access Token (PAT), no backend, and no third-party trackers required.
@@ -97,6 +99,10 @@ Achievements are a celebration of genuine open-source collaboration, not a targe
 For third-party acknowledgments, research credits, and intellectual property notices, see [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ---
+
+## Search discoverability
+
+See the [SEO and deployment guide](docs/SEO.md) for canonical URLs, sitemap discovery and GitHub Pages crawler configuration.
 
 ## Community
 
